@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--color-background-tertiary);color:var(--color-text-primary);}
+a{text-decoration:none;color:inherit;}
+
+.topbar{background:#1a3a2e;color:#fff;font-size:12px;padding:6px 0;text-align:center;letter-spacing:0.5px;}
+.topbar span{opacity:0.7;margin:0 12px;}
+
+nav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:99;}
+.logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#1a3a2e;}
+.logo span{color:#c8a84b;}
+.nav-links{display:flex;gap:24px;font-size:14px;font-weight:500;}
+.nav-links a{color:var(--color-text-secondary);transition:color 0.2s;}
+.nav-links a:hover{color:#1a3a2e;}
+.nav-cta{background:#1a3a2e;color:#fff;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;}
+
+.hero{background:linear-gradient(135deg,#1a3a2e 0%,#2d5c45 60%,#1a3a2e 100%);color:#fff;padding:60px 24px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;max-width:100%;}
+.hero-left h1{font-family:'Playfair Display',serif;font-size:38px;line-height:1.2;margin-bottom:16px;}
+.hero-left h1 span{color:#c8a84b;}
+.hero-left p{font-size:16px;opacity:0.8;line-height:1.7;margin-bottom:24px;}
+.hero-btns{display:flex;gap:12px;}
+.btn-primary{background:#c8a84b;color:#1a3a2e;padding:12px 24px;border-radius:6px;font-weight:700;font-size:14px;cursor:pointer;}
+.btn-outline{border:1.5px solid rgba(255,255,255,0.5);color:#fff;padding:12px 24px;border-radius:6px;font-size:14px;cursor:pointer;}
+.hero-right{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.stat-box{background:rgba(255,255,255,0.1);border:0.5px solid rgba(255,255,255,0.2);border-radius:10px;padding:16px;text-align:center;}
+.stat-box .num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#c8a84b;}
+.stat-box .lbl{font-size:12px;opacity:0.7;margin-top:4px;}
+
+.ticker{background:#c8a84b;padding:10px 24px;display:flex;gap:32px;overflow:hidden;font-size:13px;font-weight:600;color:#1a3a2e;}
+.ticker-item{white-space:nowrap;display:flex;align-items:center;gap:6px;}
+.up{color:#1a5c35;}
+.dn{color:#8b1a1a;}
+
+.section{padding:48px 24px;max-width:1100px;margin:0 auto;}
+.section-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;margin-bottom:6px;}
+.section-sub{font-size:14px;color:var(--color-text-secondary);margin-bottom:28px;}
+.divider{width:48px;height:3px;background:#c8a84b;margin-bottom:28px;}
+
+.featured-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;}
+.featured-main{background:var(--color-background-primary);border-radius:12px;border:0.5px solid var(--color-border-tertiary);overflow:hidden;cursor:pointer;}
+.featured-img{height:220px;background:linear-gradient(135deg,#1a3a2e,#2d5c45);display:flex;align-items:center;justify-content:center;font-size:64px;}
+.featured-body{padding:20px;}
+.tag{display:inline-block;background:#eef6f0;color:#1a5c35;font-size:11px;font-weight:600;padding:3px 10px;border-radius:4px;margin-bottom:10px;letter-spacing:0.5px;text-transform:uppercase;}
+.featured-body h2{font-family:'Playfair Display',serif;font-size:22px;line-height:1.3;margin-bottom:8px;}
+.featured-body p{font-size:14px;color:var(--color-text-secondary);line-height:1.6;}
+.meta{font-size:12px;color:var(--color-text-tertiary);margin-top:12px;display:flex;gap:16px;}
+
+.side-posts{display:flex;flex-direction:column;gap:14px;}
+.side-card{background:var(--color-background-primary);border-radius:10px;border:0.5px solid var(--color-border-tertiary);padding:16px;cursor:pointer;display:flex;gap:14px;align-items:flex-start;}
+.side-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.side-card h3{font-size:14px;font-weight:600;line-height:1.4;margin-bottom:4px;}
+.side-card p{font-size:12px;color:var(--color-text-secondary);}
+
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:48px;}
+.cat-card{background:var(--color-background-primary);border-radius:10px;border:0.5px solid var(--color-border-tertiary);padding:20px;text-align:center;cursor:pointer;}
+.cat-icon{font-size:28px;margin-bottom:10px;}
+.cat-card h3{font-size:14px;font-weight:600;margin-bottom:4px;}
+.cat-card p{font-size:12px;color:var(--color-text-secondary);}
+.cat-card:hover{border-color:#1a3a2e;}
+
+.posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.post-card{background:var(--color-background-primary);border-radius:10px;border:0.5px solid var(--color-border-tertiary);overflow:hidden;cursor:pointer;}
+.post-thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:40px;}
+.post-body{padding:14px;}
+.post-body h3{font-size:15px;font-weight:600;line-height:1.4;margin-bottom:6px;}
+.post-body p{font-size:12px;color:var(--color-text-secondary);line-height:1.5;}
+.post-meta{font-size:11px;color:var(--color-text-tertiary);margin-top:10px;}
+
+.newsletter{background:linear-gradient(135deg,#1a3a2e,#2d5c45);border-radius:14px;padding:40px;text-align:center;color:#fff;margin:0 24px 48px;}
+.newsletter h2{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:8px;}
+.newsletter p{font-size:15px;opacity:0.8;margin-bottom:24px;}
+.nl-form{display:flex;gap:10px;max-width:440px;margin:0 auto;}
+.nl-input{flex:1;padding:12px 16px;border-radius:8px;border:none;font-size:14px;background:rgba(255,255,255,0.15);color:#fff;outline:none;}
+.nl-input::placeholder{color:rgba(255,255,255,0.5);}
+.nl-btn{background:#c8a84b;color:#1a3a2e;padding:12px 20px;border-radius:8px;border:none;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;}
+
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.tool-card{background:var(--color-background-primary);border-radius:10px;border:0.5px solid var(--color-border-tertiary);padding:20px;cursor:pointer;}
+.tool-card h3{font-size:15px;font-weight:600;margin-bottom:6px;}
+.tool-card p{font-size:13px;color:var(--color-text-secondary);margin-bottom:14px;}
+.tool-btn{font-size:12px;font-weight:600;color:#1a3a2e;background:#eef6f0;padding:6px 14px;border-radius:5px;border:none;cursor:pointer;}
+
+footer{background:#1a3a2e;color:#fff;padding:40px 24px 20px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:32px;}
+.footer-brand .logo{color:#fff;display:block;margin-bottom:10px;}
+.footer-brand p{font-size:13px;opacity:0.6;line-height:1.6;}
+.footer-col h4{font-size:13px;font-weight:600;color:#c8a84b;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px;}
+.footer-col a{display:block;font-size:13px;opacity:0.6;margin-bottom:8px;cursor:pointer;}
+.footer-bottom{border-top:0.5px solid rgba(255,255,255,0.15);padding-top:20px;text-align:center;font-size:12px;opacity:0.4;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>📈 S&P 500: 5,243.12 <b style="color:#4ade80">+0.84%</b></span>
+  <span>|</span>
+  <span>🏦 Fed Rate: 5.25%</span>
+  <span>|</span>
+  <span>💰 Your Money, Your Future — SmartMoneyUSA</span>
+</div>
+
+<nav>
+  <div class="logo">Smart<span>Money</span>USA</div>
+  <div class="nav-links">
+    <a href="#">Budgeting</a>
+    <a href="#">Investing</a>
+    <a href="#">Debt Free</a>
+    <a href="#">Side Hustles</a>
+    <a href="#">Credit Cards</a>
+    <a href="#">Tools</a>
+  </div>
+  <div class="nav-cta">Subscribe Free</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <h1>Take Control of Your <span>Financial Future</span> Today</h1>
+    <p>Expert tips, proven strategies, and honest advice to help Americans build wealth, eliminate debt, and achieve financial freedom.</p>
+    <div class="hero-btns">
+      <div class="btn-primary">Start Reading</div>
+      <div class="btn-outline">Free Newsletter</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-box"><div class="num">2.4M+</div><div class="lbl">Monthly Readers</div></div>
+    <div class="stat-box"><div class="num">850+</div><div class="lbl">Expert Articles</div></div>
+    <div class="stat-box"><div class="num">$47K</div><div class="lbl">Avg. Savings Helped</div></div>
+    <div class="stat-box"><div class="num">4.9★</div><div class="lbl">Reader Rating</div></div>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-item">🟢 AAPL <span class="up">+1.2%</span></div>
+  <div class="ticker-item">🔴 TSLA <span class="dn">-0.8%</span></div>
+  <div class="ticker-item">🟢 MSFT <span class="up">+0.5%</span></div>
+  <div class="ticker-item">🟢 AMZN <span class="up">+2.1%</span></div>
+  <div class="ticker-item">💵 USD/EUR: 0.92</div>
+  <div class="ticker-item">🏠 30yr Mortgage: 6.87%</div>
+  <div class="ticker-item">⛽ Gas Avg: $3.42/gal</div>
+</div>
+
+<div class="section">
+  <div class="section-title">Featured Stories</div>
+  <div class="divider"></div>
+  <div class="featured-grid">
+    <div class="featured-main">
+      <div class="featured-img">💰</div>
+      <div class="featured-body">
+        <span class="tag">Budgeting</span>
+        <h2>How to Save $1,000 in 30 Days — Even on a Tight Budget</h2>
+        <p>A step-by-step guide that has helped over 50,000 Americans build their first emergency fund, no matter their income level.</p>
+        <div class="meta"><span>📅 May 2, 2025</span><span>⏱ 8 min read</span><span>👁 42K views</span></div>
+      </div>
+    </div>
+    <div class="side-posts">
+      <div class="side-card">
+        <div class="side-icon" style="background:#eef6f0;">📊</div>
+        <div><h3>10 Best Budgeting Apps for Americans in 2025</h3><p class="">Reviewed and ranked by real users</p></div>
+      </div>
+      <div class="side-card">
+        <div class="side-icon" style="background:#fef9ee;">💳</div>
+        <div><h3>Get Out of Credit Card Debt in 6 Months</h3><p>The avalanche method explained simply</p></div>
+      </div>
+      <div class="side-card">
+        <div class="side-icon" style="background:#eef0fe;">📈</div>
+        <div><h3>Start Investing With Just $100</h3><p>Index funds for absolute beginners</p></div>
+      </div>
+      <div class="side-card">
+        <div class="side-icon" style="background:#feeee e;">🏠</div>
+        <div><h3>Is Now a Good Time to Buy a House?</h3><p>2025 housing market analysis</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--color-background-secondary);padding:48px 24px;">
+<div style="max-width:1100px;margin:0 auto;">
+  <div class="section-title">Browse by Category</div>
+  <div class="divider"></div>
+  <div class="categories">
+    <div class="cat-card"><div class="cat-icon">💵</div><h3>Budgeting</h3><p>Save more every month</p></div>
+    <div class="cat-card"><div class="cat-icon">📈</div><h3>Investing</h3><p>Grow your wealth</p></div>
+    <div class="cat-card"><div class="cat-icon">💳</div><h3>Credit Cards</h3><p>Best rewards & cashback</p></div>
+    <div class="cat-card"><div class="cat-icon">🏠</div><h3>Real Estate</h3><p>Buy, rent, or invest</p></div>
+    <div class="cat-card"><div class="cat-icon">🎯</div><h3>Debt Free</h3><p>Pay off debt faster</p></div>
+    <div class="cat-card"><div class="cat-icon">💼</div><h3>Side Hustles</h3><p>Extra income ideas</p></div>
+    <div class="cat-card"><div class="cat-icon">🏦</div><h3>Banking</h3><p>Best savings accounts</p></div>
+    <div class="cat-card"><div class="cat-icon">🛡️</div><h3>Insurance</h3><p>Protect what matters</p></div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+  <div class="section-title">Latest Articles</div>
+  <div class="section-sub">Fresh money tips published every day</div>
+  <div class="divider"></div>
+  <div class="posts-grid">
+    <div class="post-card">
+      <div class="post-thumb" style="background:#eef6f0;">💰</div>
+      <div class="post-body"><span class="tag">Saving</span><h3>15 Legit Ways to Make Extra Money From Home This Month</h3><p>Real strategies that Americans are using right now to earn $500–$2,000 extra per month.</p><div class="post-meta">May 1 · 6 min read</div></div>
+    </div>
+    <div class="post-card">
+      <div class="post-thumb" style="background:#fef9ee;">📊</div>
+      <div class="post-body"><span class="tag" style="background:#fef9ee;color:#8b5e00;">Investing</span><h3>Best High-Yield Savings Accounts Paying 5%+ in 2025</h3><p>We compared 40+ banks so you don't have to. Here are the top picks.</p><div class="post-meta">Apr 30 · 5 min read</div></div>
+    </div>
+    <div class="post-card">
+      <div class="post-thumb" style="background:#eef0fe;">🏦</div>
+      <div class="post-body"><span class="tag" style="background:#eef0fe;color:#3b38a0;">Credit</span><h3>7 Money Mistakes Americans in Their 30s Always Regret</h3><p>Financial planners share the most common and costly mistakes they see every day.</p><div class="post-meta">Apr 29 · 7 min read</div></div>
+    </div>
+    <div class="post-card">
+      <div class="post-thumb" style="background:#feeef0;">🎯</div>
+      <div class="post-body"><span class="tag" style="background:#feeef0;color:#8b1a1a;">Debt</span><h3>How to Build an Emergency Fund From Zero</h3><p>Step-by-step plan to go from $0 to 3 months of expenses saved.</p><div class="post-meta">Apr 28 · 5 min read</div></div>
+    </div>
+    <div class="post-card">
+      <div class="post-thumb" style="background:#eef6f0;">💳</div>
+      <div class="post-body"><span class="tag">Credit Cards</span><h3>Best Cash Back Credit Cards for Groceries in 2025</h3><p>Earn up to 6% back on every grocery run. We rank the top 8 cards.</p><div class="post-meta">Apr 27 · 4 min read</div></div>
+    </div>
+    <div class="post-card">
+      <div class="post-thumb" style="background:#fef9ee;">📈</div>
+      <div class="post-body"><span class="tag" style="background:#fef9ee;color:#8b5e00;">Investing</span><h3>How to Make a Monthly Budget That Actually Works</h3><p>The 50/30/20 rule updated for today's cost of living crisis.</p><div class="post-meta">Apr 26 · 6 min read</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="newsletter">
+  <h2>Get Smarter With Money — Free</h2>
+  <p>Join 180,000+ Americans who read our weekly money tips. No spam, ever.</p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="Enter your email address..." />
+    <button class="nl-btn">Subscribe Free</button>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Free Money Tools</div>
+  <div class="section-sub">Calculate, plan, and optimize your finances</div>
+  <div class="divider"></div>
+  <div class="tools">
+    <div class="tool-card">
+      <h3>💰 Budget Calculator</h3>
+      <p>Enter your income and expenses to create a personalized monthly budget in minutes.</p>
+      <button class="tool-btn" onclick="sendPrompt('Open the budget calculator tool')">Use Calculator ↗</button>
+    </div>
+    <div class="tool-card">
+      <h3>📈 Investment Return Calculator</h3>
+      <p>See how your money grows over time with compound interest and different investment rates.</p>
+      <button class="tool-btn" onclick="sendPrompt('Open the investment return calculator')">Use Calculator ↗</button>
+    </div>
+    <div class="tool-card">
+      <h3>💳 Debt Payoff Planner</h3>
+      <p>Enter your debts and see exactly when you'll be debt-free using avalanche or snowball method.</p>
+      <button class="tool-btn" onclick="sendPrompt('Open the debt payoff planner')">Use Planner ↗</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Smart<span style="color:#c8a84b;">Money</span>USA</span>
+      <p>Helping Americans make smarter financial decisions since 2024. Independent, honest, and always free.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Topics</h4>
+      <a href="#">Budgeting</a>
+      <a href="#">Investing</a>
+      <a href="#">Side Hustles</a>
+      <a href="#">Credit Cards</a>
+      <a href="#">Retirement</a>
+    </div>
+    <div class="footer-col">
+      <h4>Tools</h4>
+      <a href="#">Budget Calculator</a>
+      <a href="#">Debt Planner</a>
+      <a href="#">Investment Calc</a>
+      <a href="#">Net Worth Tracker</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Advertise</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 SmartMoneyUSA · All rights reserved · For informational purposes only, not financial advice.</div>
+</footer>
+
+</body>
+</html>
